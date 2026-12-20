@@ -79,6 +79,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--b);box-shadow:0 0 0 3
 .cr h4{margin:8px 0 0;font-size:21px}.cr .ig{color:#8fb4ff;font-size:14px}.cr p{color:var(--g);font-size:14px}
 .cr .bt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .kick{background:#53fc18;color:#05070A;box-shadow:none}.tt{background:#111;border-color:#fff3;box-shadow:none}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.pcard{padding:22px;border-radius:22px;background:rgba(8,20,38,.9);border:1px solid var(--line);text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center}
+.pcard h4{margin:0;font-size:18px}
+.rmzbuy{background:linear-gradient(135deg,#0a48b3,#074ED8);color:#fff;border:0;border-radius:24px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer}
+.rmzbuy:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .cta{padding:50px 24px;text-align:center;border-radius:26px;background:radial-gradient(ellipse at 50% 0,rgba(7,91,255,.35),rgba(8,20,38,.9) 70%);border:1px solid var(--line)}
 footer{border-top:1px solid var(--line);background:var(--k);padding:44px 0 30px;margin-top:40px}
 footer .cols{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between}
@@ -134,6 +139,7 @@ footer .logo img{height:30px}
 .cr .lv{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:24px;line-height:20px}
 .cr .bt{margin-top:auto;padding-top:14px;width:100%}.cr .bt .btn{flex:1;min-width:0;text-align:center;justify-content:center}
 @media(max-width:560px){#crs{grid-template-columns:1fr 1fr;gap:12px}.cr .av{width:78px;height:78px;margin-top:-39px;font-size:28px}.cr .top,.cr .top.nb{height:80px}.cr h4{font-size:16px}.cr .bd{padding:10px 10px 16px}}
+.lv.na{visibility:hidden}
 </style>
 </head>
 <body>
@@ -165,7 +171,15 @@ footer .logo img{height:30px}
 <section id="store"><div class="wrap rv"><div class="cta">
 <div class="eyebrow">TOUR STORE</div><h3 class="t">متجر TOUR الرسمي</h3>
 <p class="sub" style="margin:0 auto 24px">استعرض منتجات وخدمات TOUR CFW من خلال متجرنا الإلكتروني.</p>
-<a class="btn" id="sb" target="_blank" rel="noopener noreferrer">الانتقال إلى المتجر</a></div></div></section>
+<a class="btn" id="sb" target="_blank" rel="noopener noreferrer">الانتقال إلى المتجر</a></div>
+<h3 class="t" style="margin:48px 0 18px;font-size:26px">بعض منتجات المتجر</h3>
+<div class="pgrid" id="products">
+  <div class="pcard">
+    <h4>منتج من المتجر</h4>
+    <button class="rmzbuy" data-rmz-product="147945" data-rmz-key="rmz_pk_20673_GWG0UK7TpntLy2Vw45KqtK6h" data-rmz-theme="dark" data-rmz-config='{"hideCoupon":true,"primaryColor":"#0a48b3","accentColor":"#074ed8","borderRadius":24,"buttonStyle":"gradient"}'>اشترِ الآن</button>
+  </div>
+  <!-- لإضافة منتج: انسخ البطاقة كاملة وغيّر رقم data-rmz-product واسم المنتج -->
+</div></div></section>
 
 <section id="discord" style="padding-top:20px"><div class="wrap rv"><div class="cta">
 <div class="eyebrow">JOIN TOUR COMMUNITY</div><h3 class="t">كن جزءاً من مجتمع TOUR</h3>
@@ -243,12 +257,12 @@ const KC=lsj('tourcfw_kc',{});for(const k in KC){if(KC[k].av&&(!k.startsWith('t:
 Object.assign(SV,lsj('tourcfw_sv',{}));if(Date.now()-(SV.t||0)>120000){delete SV.on}
 S.pl={};
 const slug=u=>(/^https:\/\/(?:www\.)?kick\.com\/([\w-]+)/i.exec(u||'')||[])[1]||'';
-const lvTxt=k=>LV[k]===true?'🟢 أونلاين الآن':LV[k]===false?'⚫ أوفلاين':LV[k]===null?'الحالة غير متاحة'+(ER[k]?' ['+ER[k]+']':''):'… جارٍ التحقق';
-function paint(){$$('.lv').forEach(e=>{const v=LV[e.dataset.k];e.textContent=lvTxt(e.dataset.k);e.className='lv'+(v===true?' live':v===false?' off':'')})}
+const lvTxt=k=>LV[k]===true?'🟢 أونلاين الآن':LV[k]===false?'⚫ أوفلاين':LV[k]===null?(k.startsWith('t:')?'تابعه على TikTok':'الحالة غير متاحة'):'… جارٍ التحقق';
+function paint(){$$('.lv').forEach(e=>{const v=LV[e.dataset.k];e.textContent=lvTxt(e.dataset.k);e.className='lv'+(v===true?' live':v===false?' off':v===null?' na':'')})}
 const gj=(u,test)=>{
-  const one=async url=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);
-    try{const r=await fetch(url,{signal:c.signal});if(r.status===404)return{__nf:1};if(!r.ok)throw 0;const j=await r.json();if(!test(j))throw 0;return j}finally{clearTimeout(t)}};
-  return Promise.any([].concat(u).flatMap(x=>[one(x),one('https://corsproxy.io/?url='+encodeURIComponent(x)),one('https://api.allorigins.win/raw?url='+encodeURIComponent(x))]))};
+  const one=async(url,dr)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);
+    try{const r=await fetch(url,{signal:c.signal});if(r.status===404){if(dr)return{__nf:1};throw 0}if(!r.ok)throw 0;const j=await r.json();if(!test(j))throw 0;return j}finally{clearTimeout(t)}};
+  return Promise.any([].concat(u).flatMap(x=>[one(x,1),one('https://corsproxy.io/?url='+encodeURIComponent(x)),one('https://api.allorigins.win/raw?url='+encodeURIComponent(x))]))};
 function media(){
   $$('.av[data-k]').forEach(e=>{const k=e.dataset.k;if(!AV[k]||e.dataset.c)return;const i=e.querySelector('img');if(i){if(i.src!==AV[k])i.src=AV[k]}else{e.textContent='';e.append(h('img',{src:AV[k],alt:k,referrerpolicy:'no-referrer'}))}});
   $$('h4[data-k]').forEach(e=>{if(NM[e.dataset.k])e.textContent=NM[e.dataset.k]});
@@ -260,7 +274,7 @@ async function checkLive(list){paint();media();if(!list&&Date.now()-LT<30000)ret
     KC[k]={av:AV[k],bn:BN[k],live:LV[k],t:Date.now()};try{localStorage.setItem('tourcfw_kc',JSON.stringify(KC))}catch(e){}}catch(e){if(typeof LV[k]!=='boolean')LV[k]=null}paint();media()}))}
 function paintSrv(){const on=SV.on,e=$('#srv');if(!e)return;e.className='srv'+(on===true?' up':on===false?' down':'');
   $('#ss').textContent=on===true?'السيرفر أونلاين':on===false?'السيرفر أوفلاين':on===null?'تعذّر جلب الحالة':'جارٍ التحقق…';
-  $('#sl').textContent='لاعب متصل'+(on===true&&SV.src==='cfx'?' · مصدر Cfx (قد يتأخر) ['+(SV.err||'')+']':'');$('#sp').textContent=on===true?(SV.n+'/'+(SV.max||'?')):'–';$('#pbi').style.width=on===true&&SV.max?Math.min(100,SV.n/SV.max*100)+'%':'0'}
+  $('#sl').textContent='لاعب متصل'+(on===true&&SV.src==='cfx'?' · مصدر Cfx (قد يتأخر)':'');$('#sp').textContent=on===true?(SV.n+'/'+(SV.max||'?')):'–';$('#pbi').style.width=on===true&&SV.max?Math.min(100,SV.n/SV.max*100)+'%':'0'}
 const API=location.protocol==='file:'?'https://tourcfw.vercel.app':'';
 const SRV_IP='http://2.56.165.38:30120';
 const jf=async(u,ms=4000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}};
@@ -386,5 +400,6 @@ addEventListener('hashchange',route);route();
 srvCheck();
 render();
 </script>
+<script src="https://embed-js.rmz.gg/rmz-embed.js" async></script>
 </body>
 </html>
