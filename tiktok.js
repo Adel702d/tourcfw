@@ -2,7 +2,7 @@
 // يجرب 3 طرق بالترتيب. إذا حجبها تيك توك كلها ترجع live:null مع سبب الفشل في error
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
-async function get(url, ms = 7000) {
+async function get(url, ms = 5000) {
   const c = new AbortController();
   const t = setTimeout(() => c.abort(), ms);
   try {

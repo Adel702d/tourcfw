@@ -261,7 +261,7 @@ async function checkLive(list){paint();media();if(!list&&Date.now()-LT<30000)ret
 function paintSrv(){const on=SV.on,e=$('#srv');if(!e)return;e.className='srv'+(on===true?' up':on===false?' down':'');
   $('#ss').textContent=on===true?'السيرفر أونلاين':on===false?'السيرفر أوفلاين':on===null?'تعذّر جلب الحالة':'جارٍ التحقق…';
   $('#sl').textContent='لاعب متصل'+(on===true&&SV.src==='cfx'?' · مصدر Cfx (قد يتأخر) ['+(SV.err||'')+']':'');$('#sp').textContent=on===true?(SV.n+'/'+(SV.max||'?')):'–';$('#pbi').style.width=on===true&&SV.max?Math.min(100,SV.n/SV.max*100)+'%':'0'}
-const API=location.protocol==='file:'?'https://tourcfw1.vercel.app':'';
+const API=location.protocol==='file:'?'https://tourcfw.vercel.app':'';
 const SRV_IP='http://2.56.165.38:30120';
 const jf=async(u,ms=4000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}};
 async function srvCheck(){paintSrv();let ok=false;const set=(n,m,src)=>{SV.on=true;SV.n=n;SV.max=m||SV.max;SV.src=src;SV.err='';ok=true};
