@@ -140,6 +140,73 @@ footer .logo img{height:30px}
 .cr .bt{margin-top:auto;padding-top:14px;width:100%}.cr .bt .btn{flex:1;min-width:0;text-align:center;justify-content:center}
 @media(max-width:560px){#crs{grid-template-columns:1fr 1fr;gap:12px}.cr .av{width:78px;height:78px;margin-top:-39px;font-size:28px}.cr .top,.cr .top.nb{height:80px}.cr h4{font-size:16px}.cr .bd{padding:10px 10px 16px}}
 .lv.na{visibility:hidden}
+
+/* ===== v2: تحسين الواجهة ===== */
+::selection{background:rgba(7,91,255,.55)}
+html{scrollbar-color:#1b3a7a var(--k)}
+:focus-visible{outline:2px solid #6aa3ff;outline-offset:3px;border-radius:8px}
+nav{background:rgba(5,7,10,.82)}nav .wrap{height:64px}
+.links a{font-size:15px}.links a:hover{background:rgba(7,91,255,.16)}
+.btn{border-radius:12px;letter-spacing:0}.btn:hover{transform:translateY(-1px)}
+.eyebrow{letter-spacing:3px;font-size:12px;color:#7fb0ff}
+h3.t{letter-spacing:-.2px}
+section{padding:84px 0}
+.glass{background:rgba(10,24,48,.55);border-radius:20px}
+.glass:hover{transform:none;box-shadow:0 12px 40px rgba(0,0,0,.35);border-color:rgba(106,163,255,.5)}
+.cr:hover{transform:translateY(-3px)}
+.stats div{border-radius:16px;background:rgba(10,24,48,.6)}
+.srv{border-radius:20px;background:rgba(10,24,48,.7)}
+.cta{border-radius:24px;padding:56px 24px;background:radial-gradient(ellipse at 50% -20%,rgba(7,91,255,.38),rgba(8,20,38,.92) 70%)}
+.lv.na{display:inline-block;visibility:visible;background:none;border:1px dashed var(--line);color:var(--g)}
+footer{margin-top:60px}
+/* المتجر */
+.pgrid{grid-template-columns:repeat(auto-fill,minmax(250px,300px));justify-content:center}
+.pcard{border-radius:20px;padding:26px 22px;transition:.25s}.pcard:hover{border-color:rgba(106,163,255,.55);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+/* صفحة القوانين */
+#rules{padding-top:36px}
+.rhead .eyebrow{direction:rtl;text-align:start}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:26px}
+.rhead .sub{margin-bottom:0}
+.rmeta{display:flex;gap:10px}
+.rmeta div{padding:10px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(7,91,255,.1);text-align:center;min-width:96px}
+.rmeta b{display:block;font-size:26px;font-weight:900;color:#8fb4ff;line-height:1.2}.rmeta span{font-size:12px;color:var(--g)}
+.rbar{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:8;margin:22px 0 20px;padding:12px 0;background:linear-gradient(var(--k) 75%,transparent)}
+.sw{position:relative}
+.sw svg{position:absolute;inset-inline-start:16px;top:50%;translate:0 -50%;width:20px;height:20px;fill:var(--g);pointer-events:none}
+.sw input{padding:15px 46px;font-size:16px;border-radius:14px;background:rgba(8,20,38,.96)}
+.sw kbd{position:absolute;inset-inline-end:14px;top:50%;translate:0 -50%;font:700 12px/1 Tajawal,sans-serif;color:var(--g);border:1px solid var(--line);border-radius:6px;padding:5px 8px;pointer-events:none;direction:ltr}
+.rlay{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start}
+.rside{position:sticky;top:calc(150px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--line);border-radius:20px;background:rgba(8,20,38,.6);max-height:calc(100vh - 170px);overflow:auto}
+.sitem{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:13px;background:none;color:var(--g);font:600 15px Tajawal,sans-serif;text-align:start;cursor:pointer;transition:.2s}
+.sitem:hover{background:rgba(255,255,255,.05);color:#fff}
+.sitem.act{background:hsl(var(--h) 90% 55%/.17);color:#fff}
+.sitem.act:before{content:"";position:absolute;inset-inline-start:0;top:22%;bottom:22%;width:3px;border-radius:3px;background:hsl(var(--h) 95% 65%)}
+.sic{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:11px;font-size:18px;background:hsl(var(--h) 80% 55%/.18)}
+.snm{flex:1;min-width:0;line-height:1.4}
+.sn{font-size:12px;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.08);direction:ltr}
+.rinfo{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:34px;margin-bottom:14px;color:var(--g);font-size:14px}
+.rules{display:block;scroll-margin-top:160px}
+.rg{margin-bottom:34px;scroll-margin-top:160px}
+.rgh{display:flex;align-items:center;gap:16px;padding:16px 18px;margin-bottom:10px;border-radius:18px;border:1px solid hsl(var(--h) 80% 60%/.3);background:linear-gradient(110deg,hsl(var(--h) 85% 50%/.2),rgba(8,20,38,.6) 75%)}
+.gi{width:54px;height:54px;flex:none;display:grid;place-items:center;font-size:28px;border-radius:16px;background:hsl(var(--h) 85% 55%/.24)}
+.rgh h4{margin:0;font-size:22px;line-height:1.3}.rgh p{margin:2px 0 0;color:var(--g);font-size:14px}
+.gc{margin-inline-start:auto;display:flex;align-items:center;gap:10px;flex:none}
+.pill{font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px;background:hsl(var(--h) 85% 55%/.22);color:hsl(var(--h) 100% 82%)}
+.rule2{display:flex;align-items:flex-start;gap:16px;padding:15px 18px;margin-bottom:8px;border-radius:14px;border:1px solid var(--line);border-inline-start:3px solid hsl(var(--h) 90% 62%);background:rgba(8,20,38,.55);transition:background .2s,border-color .2s}
+.rule2:hover{background:rgba(12,30,62,.85);border-color:hsl(var(--h) 80% 60%/.5);border-inline-start-color:hsl(var(--h) 95% 68%)}
+.rule2 .no{min-width:34px;padding-top:2px;font:900 16px/1.7 Tajawal,sans-serif;color:hsl(var(--h) 95% 72%);direction:ltr;text-align:start}
+.rule2 .tx{flex:1;min-width:0;white-space:pre-wrap;line-height:1.9;font-size:16px;overflow-wrap:anywhere}
+.rule2 .cp{flex:none;opacity:.7}.rule2:hover .cp{opacity:1}
+mark{background:hsl(var(--h,215) 95% 60%/.38);color:#fff;border-radius:4px;padding:0 3px}
+@media(max-width:860px){
+  .rlay{grid-template-columns:1fr;gap:16px}
+  .rside{position:static;flex-direction:row;overflow-x:auto;max-height:none;padding:6px;gap:6px;scroll-snap-type:x proximity}
+  .sitem{width:auto;flex:none;white-space:nowrap;scroll-snap-align:start;padding:8px 12px}
+  .sic{width:30px;height:30px;font-size:16px}
+  .rgh{flex-wrap:wrap;padding:14px}.gc{margin-inline-start:0;width:100%}
+  .rule2{padding:13px 14px;gap:12px}.rule2 .tx{font-size:15px}
+  .sw kbd{display:none}
+}
 </style>
 </head>
 <body>
@@ -189,11 +256,14 @@ footer .logo img{height:30px}
 </div>
 <div id="pgr" hidden><section id="rules" style="padding-top:40px"><div class="wrap">
 <a class="btn o s" href="#home">→ الرجوع للرئيسية</a>
-<div class="eyebrow" style="margin-top:22px">SERVER RULES</div><h3 class="t">قوانين السيرفر</h3>
-<p class="sub">اختر التصنيف لعرض قوانينه، أو ابحث بالاسم أو بالكلمات.</p>
-<div class="grid" id="cats"></div>
-<div class="tools"><input id="q" type="search" placeholder="ابحث عن قانون..." aria-label="بحث"></div>
-<div class="chips" id="chips"></div><div class="rules" id="rl"></div></div></section>
+<div class="rhead"><div><div class="eyebrow">SERVER RULES</div><h3 class="t">قوانين السيرفر</h3>
+<p class="sub">اختر التصنيف من القائمة، أو ابحث في نص أي قانون. تقدر تنسخ قانون واحد أو تصنيف كامل.</p></div>
+<div class="rmeta" id="rmeta"></div></div>
+<div class="rbar"><div class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 015.9 12.1l4.3 4.3-1.4 1.4-4.3-4.3A7.5 7.5 0 1110.5 3zm0 2a5.5 5.5 0 100 11 5.5 5.5 0 000-11z"/></svg>
+<input id="q" type="search" placeholder="ابحث في القوانين..." aria-label="بحث في القوانين" autocomplete="off"><kbd>/</kbd></div></div>
+<div class="rlay"><nav class="rside" id="cats" aria-label="تصنيفات القوانين"></nav>
+<div class="rmain"><div class="rinfo" id="rinfo"></div><div class="rules" id="rl"></div></div></div>
+</div></section>
 
 </div>
 
@@ -231,24 +301,32 @@ function render(){
   renderRules();renderCreators();if($('#ad').classList.contains('on'))lists();
 }
 function visRules(){return S.rules.filter(r=>r.visible!==false)}
+const HUES=[215,190,265,330,35,150,0,95];
+function hi(t,q){if(!q)return[t];const lo=t.toLowerCase(),o=[];let i=0,j;while((j=lo.indexOf(q,i))>-1){if(j>i)o.push(t.slice(i,j));o.push(h('mark',{},t.slice(j,j+q.length)));i=j+q.length}if(i<t.length)o.push(t.slice(i));return o}
+async function copyTxt(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast('تعذّر النسخ')}}
 function renderRules(){
-  const cats=[...S.cats].sort(ord),rs=visRules(),cg=$('#cats');
-  if(!S.live){cg.replaceChildren(h('div',{class:'muted'},'تعذّر تحميل البيانات. افتح الموقع عبر حساب claude.ai مسجّل الدخول.'));$('#chips').replaceChildren();$('#rl').replaceChildren();return}
+  const cats=[...S.cats].sort(ord),rs=visRules(),side=$('#cats'),rl=$('#rl');
+  if(!S.live){side.replaceChildren();rl.replaceChildren(h('div',{class:'muted'},'تعذّر تحميل البيانات.'));return}
   if(S.cat&&!cats.find(c=>c.id===S.cat))S.cat=null;
-  cg.replaceChildren(...cats.map((c,i)=>{const n=rs.filter(r=>r.cat===c.id).length;
-    return h('div',{class:'glass cat'+(S.cat===c.id?' act':''),style:`animation-delay:${i*60}ms`,onclick:()=>{S.cat=S.cat===c.id?null:c.id;renderRules();$('#rl').scrollIntoView({behavior:'smooth',block:'nearest'})}},
-      h('div',{class:'ic'},c.icon||'📜'),h('h4',{},c.name),h('p',{},c.desc||''),h('span',{class:'c'},n+' قانون · عرض القوانين ←'))}));
-  if(!cats.length)cg.replaceChildren(h('div',{class:'muted'},'لم تتم إضافة تصنيفات بعد.'));
-  $('#chips').replaceChildren(...[{id:null,name:'الكل'},...cats].map(c=>h('button',{class:'chip'+(S.cat===c.id?' act':''),onclick:()=>{S.cat=c.id;renderRules()}},c.name)));
-  const q=S.q.trim().toLowerCase();
-  const list=rs.filter(r=>(!S.cat||r.cat===S.cat)&&(!q||(r.text||'').toLowerCase().includes(q)||(cats.find(c=>c.id===r.cat)?.name||'').toLowerCase().includes(q)));
-  const idx={};cats.forEach(c=>idx[c.id]=rs.filter(r=>r.cat===c.id).sort(ord).map(r=>r.id));
-  list.sort((a,b)=>(cats.findIndex(c=>c.id===a.cat)-cats.findIndex(c=>c.id===b.cat))||ord(a,b));
-  $('#rl').replaceChildren(...(list.length?list.flatMap((r,i)=>{const c=cats.find(x=>x.id===r.cat);const no=(idx[r.cat]||[]).indexOf(r.id)+1;
-    return [(S.cat||(i&&list[i-1].cat===r.cat))?'':h('h4',{class:'rh'},(c&&c.icon?c.icon+' ':'')+(c?c.name:'')),h('div',{class:'glass rule',style:`animation-delay:${Math.min(i,10)*40}ms`},h('div',{class:'no'},String(no)),
-      h('div',{class:'tx'},h('small',{},c?c.name:''),r.text),
-      h('button',{class:'cp',onclick:async()=>{try{await navigator.clipboard.writeText(r.text);toast('تم نسخ القانون')}catch(e){toast('تعذّر النسخ')}}},'نسخ'))]}):[h('div',{class:'muted'},rs.length?'لا توجد نتائج مطابقة.':'لم تتم إضافة قوانين بعد.')]));
+  const pick=id=>{S.cat=id;renderRules();if(innerWidth<860)rl.scrollIntoView({behavior:'smooth',block:'start'})};
+  const cnt=id=>rs.filter(r=>r.cat===id).length;
+  $('#rmeta').replaceChildren(h('div',{},h('b',{},String(rs.length)),h('span',{},'قانون')),h('div',{},h('b',{},String(cats.length)),h('span',{},'تصنيف')));
+  side.replaceChildren(...[{id:null,name:'كل القوانين',icon:'📚',n:rs.length,hue:215},...cats.map((c,i)=>({...c,n:cnt(c.id),hue:HUES[i%HUES.length]}))].map(c=>{const act=S.cat===c.id;
+    return h('button',{class:'sitem'+(act?' act':''),style:'--h:'+c.hue,'aria-pressed':act?'true':'false',onclick:()=>pick(c.id)},h('span',{class:'sic'},c.icon||'📜'),h('span',{class:'snm'},c.name),h('span',{class:'sn'},String(c.n)))}));
+  const q=S.q.trim().toLowerCase();let shown=0;
+  const nodes=cats.map((c,ci)=>({c,ci,list:rs.filter(r=>r.cat===c.id).sort(ord).map((r,i)=>({r,no:i+1}))})).filter(g=>!S.cat||g.c.id===S.cat).map(g=>{
+    const items=g.list.filter(x=>!q||(x.r.text||'').toLowerCase().includes(q)||g.c.name.toLowerCase().includes(q));
+    if(!items.length)return null;shown+=items.length;
+    return h('div',{class:'rg',style:'--h:'+HUES[g.ci%HUES.length]},
+      h('div',{class:'rgh'},h('div',{class:'gi'},g.c.icon||'📜'),h('div',{},h('h4',{},g.c.name),g.c.desc?h('p',{},g.c.desc):''),
+        h('div',{class:'gc'},h('span',{class:'pill'},items.length+' قانون'),h('button',{class:'cp',onclick:()=>copyTxt(g.c.name+'\n'+items.map(x=>x.no+'. '+x.r.text).join('\n'),'تم نسخ التصنيف')},'نسخ الكل'))),
+      ...items.map(({r,no})=>h('article',{class:'rule2'},h('div',{class:'no'},String(no).padStart(2,'0')),h('div',{class:'tx'},...hi(r.text||'',q)),h('button',{class:'cp',onclick:()=>copyTxt(r.text,'تم نسخ القانون')},'نسخ'))))
+  }).filter(Boolean);
+  $('#rinfo').replaceChildren(h('span',{},'عرض '+shown+' من '+rs.length+' قانون'),(q||S.cat)?h('button',{class:'cp',onclick:()=>{S.q='';S.cat=null;$('#q').value='';renderRules()}},'مسح التصفية'):'');
+  rl.replaceChildren(...(nodes.length?nodes:[h('div',{class:'muted'},rs.length?'ما لقينا قانون يطابق بحثك. جرّب كلمة ثانية.':'لم تتم إضافة قوانين بعد.')]));
 }
+addEventListener('keydown',e=>{if(e.key==='/'&&!$('#pgr').hidden&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){e.preventDefault();$('#q').focus()}});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){S.q='';e.target.value='';renderRules();e.target.blur()}});
 const LV={},AV={},BN={},SV={},NM={},ER={};let LT=0;const CFX='qqv8j9p';
 /* بعد تركيب سكربت tour_status ضع رابطه هنا، مثال: 'http://123.45.67.89:30120/tour_status/status' */
 const SRV_URL=['/api/status','http://2.56.165.38:30120/tour_status/status'];
